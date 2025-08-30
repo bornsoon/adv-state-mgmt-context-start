@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import Header from "./components/Header";
 import Shop from "./components/Shop";
+import Product from "./components/Product.js";
 import { DUMMY_PRODUCTS } from "./dummy-products.js";
 
 function App() {
@@ -71,7 +72,17 @@ function App() {
         cart={shoppingCart}
         onUpdateCartItemQuantity={handleUpdateCartItemQuantity}
       />
-      <Shop onAddItemToCart={handleAddItemToCart} />
+      {/* <Shop onAddItemToCart={handleAddItemToCart}> */}
+      <Shop>
+        {DUMMY_PRODUCTS.map((product) => (
+          <li key={product.id}>
+            <Product
+              {...product}
+              onAddToCart={() => handleAddItemToCart(product.id)}
+            />
+          </li>
+        ))}
+      </Shop>
     </>
   );
 }
