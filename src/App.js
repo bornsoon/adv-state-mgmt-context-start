@@ -3,6 +3,7 @@ import { useState } from "react";
 import Header from "./components/Header";
 import Shop from "./components/Shop";
 import { DUMMY_PRODUCTS } from "./dummy-products.js";
+import { CartContext } from "./store/shopping-cart-context.jsx";
 
 function App() {
   const [shoppingCart, setShoppingCart] = useState({
@@ -66,13 +67,16 @@ function App() {
   }
 
   return (
-    <>
+    // <CartContext> 이 notation은 React 19부터 가능
+    <CartContext.Provider value={{ items: [] /* 기본값 */ }}>
+      {/* The default value set when creating the context is only used if a component */}
+      {/* that was not wrapped by the Proider component tries to access the context value. */}
       <Header
         cart={shoppingCart}
         onUpdateCartItemQuantity={handleUpdateCartItemQuantity}
       />
       <Shop onAddItemToCart={handleAddItemToCart} />
-    </>
+    </CartContext.Provider>
   );
 }
 
