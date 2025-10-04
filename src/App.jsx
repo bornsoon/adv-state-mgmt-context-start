@@ -71,6 +71,7 @@ function App() {
   const ctxValue = {
     items: shoppingCart.items,
     addItemToCart: handleAddItemToCart,
+    updateItemQuantity: handleUpdateCartItemQuantity,
   };
 
   return (
@@ -79,13 +80,16 @@ function App() {
       {/* The default value set when creating the context is only used if a component */}
       {/* that was not wrapped by the Prvoider component tries to access the context value. */}
       <Header
-        cart={shoppingCart}
-        onUpdateCartItemQuantity={handleUpdateCartItemQuantity}
+      // cart={shoppingCart}
+      // onUpdateCartItemQuantity={handleUpdateCartItemQuantity}
       />
       <Shop onAddItemToCart={handleAddItemToCart}>
         {DUMMY_PRODUCTS.map((product) => (
           <li key={product.id}>
-            <Product {...product} onAddToCart={handleAddItemToCart} />
+            <Product
+              {...product}
+              //  onAddToCart={handleAddItemToCart}
+            />
           </li>
         ))}
       </Shop>
